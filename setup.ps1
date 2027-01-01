@@ -5,6 +5,7 @@
 # ============================================================
 
 $ErrorActionPreference = "Continue"
+try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
 $log = "$env:TEMP\vania_setup.log"
 function L($m){ $t = Get-Date -Format "HH:mm:ss"; "$t $m" | Tee-Object -FilePath $log -Append }
 
