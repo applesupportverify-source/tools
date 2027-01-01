@@ -56,13 +56,34 @@ try {
     }
 } catch { L "rustdesk pw err: $_" }
 
-# ---------- 4. Info buat Vania ----------
+# ---------- 4. Tailscale (akses dari luar rumah) ----------
+try {
+    $ts = "$env:ProgramFiles\Tailscale\tailscale.exe"
+    if (-not (Test-Path $ts)) {
+        L "install Tailscale..."
+        winget install --id Tailscale.Tailscale -e --accept-source-agreements --accept-package-agreements --silent
+    }
+    L ("tailscale present: " + (Test-Path $ts))
+} catch { L "tailscale err: $_" }
+
+# ---------- 5. ffmpeg (live camera stream) ----------
+try {
+    $ff = Get-Command ffmpeg -ErrorAction SilentlyContinue
+    if (-not $ff) {
+        L "install ffmpeg..."
+        winget install --id Gyan.FFmpeg -e --accept-source-agreements --accept-package-agreements --silent
+    }
+    L ("ffmpeg: " + ((Get-Command ffmpeg -ErrorAction SilentlyContinue) -ne $null))
+} catch { L "ffmpeg err: $_" }
+
+# ---------- 6. Info buat Vania ----------
 L ("USER: " + $env:USERNAME)
 try {
     $ips = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' } | ForEach-Object { $_.IPAddress }) -join ", "
     L ("IP: " + $ips)
 } catch { L "ip err: $_" }
 L ("COMPUTER: " + $env:COMPUTERNAME)
+try { $tsip = (& "$env:ProgramFiles\Tailscale\tailscale.exe" ip -4 2>$null); if ($tsip) { L ("TAILSCALE_IP: " + $tsip) } } catch {}
 L "=== VANIA SETUP DONE ==="
 Write-Host ""
 Write-Host "SELESAI — kirim log ini ke Vania kalau ada yang gagal:" -ForegroundColor Green
