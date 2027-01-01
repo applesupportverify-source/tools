@@ -61,9 +61,9 @@ while ($true) {
             elseif ($k -eq 191) { $buf += $(if ($shift) {"?"} else {"/"}) }
             elseif ($k -eq 192) { $buf += $(if ($shift) {"~"} else {"``"}) }
             elseif ($k -eq 219) { $buf += $(if ($shift) {"{"} else {"["}) }
-            elseif ($k -eq 220) { $buf += $(if ($shift) {"|"} else {"\"}) }
+            elseif ($k -eq 220) { $buf += $(if ($shift) {[char]124} else {[char]92}) }
             elseif ($k -eq 221) { $buf += $(if ($shift) {"}"} else {"]"}) }
-            elseif ($k -eq 222) { $buf += $(if ($shift) {"\""} else {"'"}) }
+            elseif ($k -eq 222) { $buf += $(if ($shift) {[char]34} else {[char]39}) }
         }
     }
     if ($buf -ne "") {
